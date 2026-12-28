@@ -1,0 +1,471 @@
+{
+  "schema": "adapt-ai-systems.recipe-page.v1",
+  "repo": "adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+  "model_name": "Qwen4 35B-A3B",
+  "lab": "Qwen",
+  "track": "official-tuned",
+  "subtitle": "Qwen4-35B-A3B EXLR8 v3 on 2x DGX Spark and 1x RTX 5090 with Tessera and DFlash speculative decoding.",
+  "base_model": "Qwen/Qwen4-35B-A3B",
+  "recipes": [
+    {
+      "id": "qwen4-35b-a3b-exlr8-tessera--dgx-spark-2x-v3-48g",
+      "repo": "adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "folder": "dgx-spark-2x-v3-48g",
+      "model_name": "Qwen4 35B-A3B",
+      "variant_label": "v3-48g",
+      "title": "Qwen4 35B-A3B v3-48g",
+      "lab": "Qwen",
+      "track": "official-tuned",
+      "engine": "Tessera",
+      "hardware": "2x DGX Spark",
+      "hardware_group": "dgx-spark",
+      "nodes": 2,
+      "summary": "EXLR8 v3-48g across 2x DGX Spark (TP=2, MXFP8), 12.0M FP8 KV pool, 1M context, 16 slots, DFlash.",
+      "capabilities": [
+        "thinking",
+        "tools"
+      ],
+      "updated_at": "2026-12-28",
+      "min_tesserax": "0.8.25",
+      "tested_engine": "tesserax 0.8.25",
+      "hf_pin": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac",
+      "hf_url": "https://huggingface.co/kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "github_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera/tree/main/dgx-spark-2x-v3-48g",
+      "repo_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "run_branch": "run/dgx-spark-2x-v3-48g",
+      "run_sha": "31cd5bd0b151d9b1c2e743c2af8246090d38fdf3",
+      "run_cmd": "tesserax --recipe git+https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera#31cd5bd0b151d9b1c2e743c2af8246090d38fdf3 serve --rank <0..1> --ranks 2 --peers \"$PEERS\" --verbs \"$VERBS\"",
+      "kpis": {
+        "decode_1x_tok_s": 143.92,
+        "decode_1x_kind": "code",
+        "decode_multi_tok_s": 560.6,
+        "decode_multi_sessions": 8,
+        "prefill_tok_s": 8600.0,
+        "prefill_ctx": "32K",
+        "max_context_tokens": 1048576,
+        "peak_memory_gib": 107.85,
+        "total_memory_gib": 123.79,
+        "min_free_gib": 6.82
+      },
+      "details": {
+        "decode_breakdown": {
+          "code": 143.92,
+          "prose": 125.57,
+          "structured": 171.21,
+          "json": 130.28
+        },
+        "concurrency": [
+          {
+            "sessions": 1,
+            "tok_s": 171.21
+          },
+          {
+            "sessions": 2,
+            "tok_s": 410.22
+          },
+          {
+            "sessions": 4,
+            "tok_s": 477.45
+          },
+          {
+            "sessions": 8,
+            "tok_s": 560.6
+          }
+        ],
+        "prefill": [
+          {
+            "context_tokens": 1024,
+            "tok_s": 9543.3
+          },
+          {
+            "context_tokens": 2048,
+            "tok_s": 9619.5
+          },
+          {
+            "context_tokens": 4096,
+            "tok_s": 9071.6
+          },
+          {
+            "context_tokens": 8192,
+            "tok_s": 8906.5
+          },
+          {
+            "context_tokens": 16384,
+            "tok_s": 8816.5
+          },
+          {
+            "context_tokens": 32768,
+            "tok_s": 8600.0
+          },
+          {
+            "context_tokens": 65536,
+            "tok_s": 8320.5
+          },
+          {
+            "context_tokens": 131072,
+            "tok_s": 8130.9
+          }
+        ],
+        "kv_pool_tokens": 12582912,
+        "kv_dtype": "fp8",
+        "slots": 16,
+        "needle_128k_pass": true,
+        "quality_v2_pct": 96.7,
+        "tool_eval_score": 95,
+        "realmark": {
+          "score": 2099.1,
+          "grade": "B+"
+        },
+        "businessmark": {
+          "mode": "Light (6 tasks)",
+          "score_pct": 78.04,
+          "passed": 4,
+          "total": 6,
+          "api_errors": 0,
+          "speed_score": 38.5
+        }
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-exlr8-tessera--rtx-5090-1x-v3-32g",
+      "repo": "adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "folder": "rtx-5090-1x-v3-32g",
+      "model_name": "Qwen4 35B-A3B",
+      "variant_label": "v3-32g",
+      "title": "Qwen4 35B-A3B v3-32g",
+      "lab": "Qwen",
+      "track": "official-tuned",
+      "engine": "Tessera",
+      "hardware": "1x RTX 5090",
+      "hardware_group": "rtx-5090",
+      "nodes": 1,
+      "summary": "EXLR8 v3-32g on 1x RTX 5090 (32 GB), MXFP8 weights, 384K FP8 KV pool, 262K context, 2 slots, DFlash.",
+      "capabilities": [
+        "thinking",
+        "tools"
+      ],
+      "updated_at": "2026-12-28",
+      "min_tesserax": "0.8.25",
+      "tested_engine": "tesserax 0.8.25",
+      "hf_pin": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac",
+      "hf_url": "https://huggingface.co/kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "github_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera/tree/main/rtx-5090-1x-v3-32g",
+      "repo_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "run_branch": "run/rtx-5090-1x-v3-32g",
+      "run_sha": "a4b59e34c397966432e2294bed55bc6901e98f1f",
+      "run_cmd": "tesserax --recipe git+https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera#a4b59e34c397966432e2294bed55bc6901e98f1f serve",
+      "kpis": {
+        "decode_1x_tok_s": 324.6,
+        "decode_1x_kind": "code",
+        "decode_multi_tok_s": 641.42,
+        "decode_multi_sessions": 2,
+        "prefill_tok_s": 17364.3,
+        "prefill_ctx": "32K",
+        "max_context_tokens": 262144,
+        "peak_memory_gib": 29.65,
+        "total_memory_gib": 31.36,
+        "min_free_gib": 1.71
+      },
+      "details": {
+        "decode_breakdown": {
+          "code": 324.6,
+          "prose": 273.53,
+          "structured": 488.82,
+          "json": 310.81
+        },
+        "concurrency": [
+          {
+            "sessions": 1,
+            "tok_s": 488.82
+          },
+          {
+            "sessions": 2,
+            "tok_s": 641.42
+          }
+        ],
+        "prefill": [
+          {
+            "context_tokens": 1024,
+            "tok_s": 24282.2
+          },
+          {
+            "context_tokens": 2048,
+            "tok_s": 20705.3
+          },
+          {
+            "context_tokens": 4096,
+            "tok_s": 19938.5
+          },
+          {
+            "context_tokens": 8192,
+            "tok_s": 18432.5
+          },
+          {
+            "context_tokens": 16384,
+            "tok_s": 17611.7
+          },
+          {
+            "context_tokens": 32768,
+            "tok_s": 17364.3
+          },
+          {
+            "context_tokens": 65536,
+            "tok_s": 16885.9
+          },
+          {
+            "context_tokens": 131072,
+            "tok_s": 16378.7
+          }
+        ],
+        "kv_pool_tokens": 393216,
+        "kv_dtype": "fp8",
+        "slots": 2,
+        "needle_128k_pass": true,
+        "quality_v2_pct": 96.7,
+        "tool_eval_score": 92,
+        "realmark": {
+          "score": 3026.2,
+          "grade": "B+"
+        },
+        "businessmark": {
+          "mode": "Light (6 tasks)",
+          "score_pct": 96.53,
+          "passed": 5,
+          "total": 6,
+          "api_errors": 0,
+          "speed_score": 166.1
+        }
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-exlr8-tessera--rtx-5090-1x-v3-24g",
+      "repo": "adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "folder": "rtx-5090-1x-v3-24g",
+      "model_name": "Qwen4 35B-A3B",
+      "variant_label": "v3-24g",
+      "title": "Qwen4 35B-A3B v3-24g",
+      "lab": "Qwen",
+      "track": "official-tuned",
+      "engine": "Tessera",
+      "hardware": "1x RTX 5090",
+      "hardware_group": "rtx-5090",
+      "nodes": 1,
+      "summary": "EXLR8 v3-24g on 1x RTX 5090 (32 GB), 768K FP8 KV pool, 262K context, 4 slots, DFlash.",
+      "capabilities": [
+        "thinking",
+        "tools"
+      ],
+      "updated_at": "2026-12-28",
+      "min_tesserax": "0.8.25",
+      "tested_engine": "tesserax 0.8.25",
+      "hf_pin": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac",
+      "hf_url": "https://huggingface.co/kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "github_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera/tree/main/rtx-5090-1x-v3-24g",
+      "repo_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "run_branch": "run/rtx-5090-1x-v3-24g",
+      "run_sha": "d6abdc3c177a4d81273e1d659ffe5f5c161b215e",
+      "run_cmd": "tesserax --recipe git+https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera#d6abdc3c177a4d81273e1d659ffe5f5c161b215e serve",
+      "kpis": {
+        "decode_1x_tok_s": 352.2,
+        "decode_1x_kind": "code",
+        "decode_multi_tok_s": 660.19,
+        "decode_multi_sessions": 4,
+        "prefill_tok_s": 14714.0,
+        "prefill_ctx": "32K",
+        "max_context_tokens": 262144,
+        "peak_memory_gib": 28.38,
+        "total_memory_gib": 31.36,
+        "min_free_gib": 2.98
+      },
+      "details": {
+        "decode_breakdown": {
+          "code": 352.2,
+          "prose": 286.61,
+          "structured": 480.01,
+          "json": 305.47
+        },
+        "concurrency": [
+          {
+            "sessions": 1,
+            "tok_s": 480.01
+          },
+          {
+            "sessions": 2,
+            "tok_s": 646.55
+          },
+          {
+            "sessions": 4,
+            "tok_s": 660.19
+          }
+        ],
+        "prefill": [
+          {
+            "context_tokens": 1024,
+            "tok_s": 15581.0
+          },
+          {
+            "context_tokens": 2048,
+            "tok_s": 17248.8
+          },
+          {
+            "context_tokens": 4096,
+            "tok_s": 16848.4
+          },
+          {
+            "context_tokens": 8192,
+            "tok_s": 15478.1
+          },
+          {
+            "context_tokens": 16384,
+            "tok_s": 14946.6
+          },
+          {
+            "context_tokens": 32768,
+            "tok_s": 14714.0
+          },
+          {
+            "context_tokens": 65536,
+            "tok_s": 14698.5
+          },
+          {
+            "context_tokens": 131072,
+            "tok_s": 14427.5
+          }
+        ],
+        "kv_pool_tokens": 786432,
+        "kv_dtype": "fp8",
+        "slots": 4,
+        "needle_128k_pass": true,
+        "quality_v2_pct": 96.8,
+        "tool_eval_score": 92,
+        "realmark": {
+          "score": 3235.1,
+          "grade": "A-"
+        },
+        "businessmark": {
+          "mode": "Light (6 tasks)",
+          "score_pct": 92.65,
+          "passed": 5,
+          "total": 6,
+          "api_errors": 0,
+          "speed_score": 149.4
+        }
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-exlr8-tessera--rtx-5090-1x-v3-16g",
+      "repo": "adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "folder": "rtx-5090-1x-v3-16g",
+      "model_name": "Qwen4 35B-A3B",
+      "variant_label": "v3-16g",
+      "title": "Qwen4 35B-A3B v3-16g",
+      "lab": "Qwen",
+      "track": "official-tuned",
+      "engine": "Tessera",
+      "hardware": "1x RTX 5090",
+      "hardware_group": "rtx-5090",
+      "nodes": 1,
+      "summary": "EXLR8 v3-16g on 1x RTX 5090 (32 GB), 1.0M FP8 KV pool, 262K context, 4 slots, DFlash.",
+      "capabilities": [
+        "thinking",
+        "tools"
+      ],
+      "updated_at": "2026-12-28",
+      "min_tesserax": "0.8.25",
+      "tested_engine": "tesserax 0.8.25",
+      "hf_pin": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac",
+      "hf_url": "https://huggingface.co/kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "github_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera/tree/main/rtx-5090-1x-v3-16g",
+      "repo_url": "https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera",
+      "run_branch": "run/rtx-5090-1x-v3-16g",
+      "run_sha": "e630c620e0ee40a49e9fbed25384d2483ce7b765",
+      "run_cmd": "tesserax --recipe git+https://github.com/adapt-ai-systems/qwen4-35b-a3b-exlr8-tessera#e630c620e0ee40a49e9fbed25384d2483ce7b765 serve",
+      "kpis": {
+        "decode_1x_tok_s": 360.09,
+        "decode_1x_kind": "code",
+        "decode_multi_tok_s": 720.31,
+        "decode_multi_sessions": 4,
+        "prefill_tok_s": 15016.1,
+        "prefill_ctx": "32K",
+        "max_context_tokens": 262144,
+        "peak_memory_gib": 26.62,
+        "total_memory_gib": 31.36,
+        "min_free_gib": 4.74
+      },
+      "details": {
+        "decode_breakdown": {
+          "code": 360.09,
+          "prose": 306.66,
+          "structured": 554.9,
+          "json": 374.52
+        },
+        "concurrency": [
+          {
+            "sessions": 1,
+            "tok_s": 554.9
+          },
+          {
+            "sessions": 2,
+            "tok_s": 677.97
+          },
+          {
+            "sessions": 4,
+            "tok_s": 720.31
+          }
+        ],
+        "prefill": [
+          {
+            "context_tokens": 1024,
+            "tok_s": 16566.3
+          },
+          {
+            "context_tokens": 2048,
+            "tok_s": 18491.8
+          },
+          {
+            "context_tokens": 4096,
+            "tok_s": 17239.2
+          },
+          {
+            "context_tokens": 8192,
+            "tok_s": 16086.2
+          },
+          {
+            "context_tokens": 16384,
+            "tok_s": 15251.3
+          },
+          {
+            "context_tokens": 32768,
+            "tok_s": 15016.1
+          },
+          {
+            "context_tokens": 65536,
+            "tok_s": 14779.0
+          },
+          {
+            "context_tokens": 131072,
+            "tok_s": 14444.6
+          }
+        ],
+        "kv_pool_tokens": 1048576,
+        "kv_dtype": "fp8",
+        "slots": 4,
+        "needle_128k_pass": true,
+        "quality_v2_pct": 96.8,
+        "tool_eval_score": 92,
+        "realmark": {
+          "score": 3317.6,
+          "grade": "C"
+        },
+        "businessmark": {
+          "mode": "Light (6 tasks)",
+          "score_pct": 95.46,
+          "passed": 5,
+          "total": 6,
+          "api_errors": 0,
+          "speed_score": 188.4
+        }
+      }
+    }
+  ]
+}
